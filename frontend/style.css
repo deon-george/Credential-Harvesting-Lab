@@ -1,0 +1,401 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    color: #141414;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.campus-scene {
+    position: relative;
+    flex: 0 0 75vh;
+    min-height: 560px;
+    overflow: hidden;
+    background-color: #c9e2f5;
+    background-image:
+        linear-gradient(
+            180deg,
+            #78b4e8 0%,
+            #c9dfef 48%,
+            #e5e8e0 62%,
+            rgba(255, 255, 255, 0.92) 68%,
+            rgba(255, 255, 255, 0.2) 76%,
+            rgba(255, 255, 255, 0) 82%
+        ),
+        url("/backgroundImage.png");
+    background-position: center center;
+    background-size: cover;
+}
+
+.brand {
+    position: absolute;
+    top: 9.2%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: max-content;
+    transform: translateX(-50%);
+}
+
+.brand-seal {
+    width: 120px;
+    height: 120px;
+    flex: 0 0 auto;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.16));
+}
+
+.brand-divider {
+    width: 1px;
+    height: 112px;
+    background: rgba(38, 38, 38, 0.55);
+}
+
+.brand-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #090909;
+    font-family: Georgia, "Times New Roman", serif;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.college-name {
+    font-size: clamp(38px, 5vw, 61px);
+    line-height: 0.96;
+    letter-spacing: 1px;
+}
+
+.college-subtitle {
+    font-size: clamp(16px, 2vw, 23px);
+    line-height: 1.14;
+    letter-spacing: 1.3px;
+}
+
+.college-location {
+    margin-top: 2px;
+    font-size: 15px;
+    letter-spacing: 5px;
+}
+
+.login-layout {
+    position: absolute;
+    top: 62.5%;
+    left: 50%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 394px minmax(0, 1fr);
+    align-items: center;
+    gap: 5.4%;
+    width: min(95.5%, 1200px);
+    transform: translate(-50%, -50%);
+}
+
+.info-card {
+    min-height: 210px;
+    padding: 16px 27px 18px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(224, 181, 50, 0.84));
+    box-shadow: 0 4px 12px rgba(35, 44, 49, 0.08);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.info-card h1,
+.info-card h2 {
+    margin: 0 0 28px;
+    font-size: 28px;
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.info-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.27;
+    text-align: justify;
+}
+
+.mission-card {
+    padding-right: 17px;
+    padding-left: 17px;
+}
+
+.mission-card h2 {
+    margin-bottom: 8px;
+}
+
+.mission-card p + p {
+    margin-top: 9px;
+}
+
+.login-card {
+    transform: translateY(13px);
+    min-height: 220px;
+    padding: 25px 28px 20px;
+    background: #f7f7f7;
+    box-shadow: 0 0 22px rgba(40, 40, 40, 0.3);
+}
+
+.login-fields {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px 9px;
+    width: 276px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.login-fields label {
+    color: #438c4f;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.login-fields label span {
+    color: #d84c45;
+}
+
+.login-fields input {
+    width: 100%;
+    height: 32px;
+    padding: 5px 8px;
+    border: 1px solid #70ad83;
+    border-radius: 2px;
+    background: #e9f0ff;
+    color: #111;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.password-control {
+    position: relative;
+}
+
+.password-control input {
+    padding-right: 34px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    display: grid;
+    width: 27px;
+    height: 27px;
+    padding: 5px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+}
+
+.password-toggle svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+.login-button {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 84px;
+    height: 32px;
+    border: 1px solid #4f9b57;
+    border-radius: 3px;
+    background: linear-gradient(#67bd6c, #4ca353);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-button span {
+    font-size: 15px;
+}
+
+.page-footer {
+    flex: 1 0 25vh;
+    min-height: 100px;
+    padding: 14px 16px;
+    background: #efefef;
+    color: #a0a0a0;
+    text-align: center;
+}
+
+.page-footer p {
+    margin: 0;
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .campus-scene {
+        flex-basis: auto;
+        min-height: 100vh;
+        padding: 34px 20px;
+    }
+
+    .brand {
+        position: relative;
+        top: auto;
+        left: auto;
+        justify-content: center;
+        margin: 0 auto 34px;
+        transform: none;
+    }
+
+    .brand-seal {
+        width: 82px;
+        height: 82px;
+    }
+
+    .brand-divider {
+        height: 76px;
+    }
+
+    .college-name {
+        font-size: clamp(30px, 7vw, 48px);
+    }
+
+    .college-subtitle {
+        font-size: clamp(13px, 3vw, 18px);
+    }
+
+    .college-location {
+        font-size: 12px;
+    }
+
+    .login-layout {
+        position: relative;
+        top: auto;
+        left: auto;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 394px);
+        width: min(100%, 720px);
+        margin: 0 auto;
+        transform: none;
+    }
+
+    .login-card {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-self: center;
+        width: min(100%, 394px);
+    }
+
+    .info-card {
+        min-height: 190px;
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .info-card h1,
+    .info-card h2 {
+        margin-bottom: 16px;
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 560px) {
+    .campus-scene {
+        padding: 28px 16px;
+        background-position: center;
+    }
+
+    .brand {
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .brand-seal {
+        width: 56px;
+        height: 56px;
+    }
+
+    .brand-divider {
+        height: 58px;
+    }
+
+    .college-name {
+        font-size: clamp(24px, 8vw, 38px);
+    }
+
+    .college-subtitle {
+        font-size: clamp(10px, 3.2vw, 14px);
+        letter-spacing: 0.7px;
+    }
+
+    .college-location {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .login-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .login-card {
+        min-height: 210px;
+        padding: 24px 18px 16px;
+    }
+
+    .login-fields {
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 13px 7px;
+    }
+
+    .login-fields label {
+        font-size: 10px;
+    }
+
+    .info-card {
+        min-height: 0;
+        padding: 14px 12px;
+    }
+
+    .info-card h1,
+    .info-card h2 {
+        margin-bottom: 10px;
+        font-size: 19px;
+    }
+
+    .info-card p {
+        font-size: 12px;
+    }
+
+    .mission-card p + p {
+        margin-top: 6px;
+    }
+
+    .page-footer {
+        min-height: 70px;
+        flex-basis: auto;
+    }
+}
