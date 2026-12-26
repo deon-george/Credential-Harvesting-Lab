@@ -25,7 +25,7 @@ The page recreates the supplied login-screen design for local awareness training
 "Login" redirects to https://sjcetpalai.etlab.in/user/login. Values entered into the
 mockup are not submitted; enter credentials only on the official login page.
 
-## Reflected-XSS route
+
 The `/vulnerable` endpoint reflects its `message` query parameter into an HTML response
 without escaping. This is intentionally vulnerable and must remain local-only.
 
